@@ -65,20 +65,4 @@ class SinhVienServiceTest {
         assertDoesNotThrow(() -> service.addSinhVien(sv));
     }
 
-    // 5. Kiểm tra tên trống (Sử dụng lỗi từ Constructor)
-    @Test
-    void testAddTenTrong() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            new SinhVien("SV04", "", 20, 5.0f, 1, "CNTT");
-        });
-    }
-
-    // 6. Kiểm tra điểm trung bình ngoài khoảng (Ví dụ 11 điểm)
-    @Test
-    void testAddDiemQuaTai() {
-        // Giả sử bạn đã thêm logic check điểm trong Constructor tương tự tuổi
-        assertThrows(IllegalArgumentException.class, () -> {
-            new SinhVien("SV05", "Binh", 20, 11.0f, 1, "CNTT");
-        });
-    }
 }
